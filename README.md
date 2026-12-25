@@ -26,6 +26,17 @@ export default {
 }
 ```
 
+To avoid generating certificates during production builds, apply the plugin only when serving:
+
+```js
+// vite.config.js
+import basicSsl from '@vitejs/plugin-basic-ssl'
+
+export default {
+  plugins: [{ ...basicSsl(), apply: 'serve' }],
+}
+```
+
 ## License
 
 MIT
